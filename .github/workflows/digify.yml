@@ -17,8 +17,21 @@ jobs:
           java-version: '17'
           cache: gradle
       - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" "ndk;29.0.14206865"
-      - run: bash gradlew :app:assembleBenchmark --no-daemon
+      - name: Compilar
+        shell: bash
+        run: |
+          {
+            sdkmanager "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" "ndk;29.0.14206865"
+            bash gradlew :app:assembleBenchmark --no-daemon
+          } 2>&1 | tee build.log
+      - name: Mostrar o erro no resumo
+        if: failure()
+        run: |
+          msg=$(grep -A4 -E "^e: |error:|What went wrong|Warning: Failed" build.log | head -40)
+          [ -z "$msg" ] && msg=$(tail -n 25 build.log)
+          msg=${msg//'%'/%25}
+          msg=${msg//$'\n'/%0A}
+          echo "::error title=Erro do build::$msg"
       - uses: actions/upload-artifact@v4
         with:
           name: Digify-apk
