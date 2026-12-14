@@ -51,6 +51,8 @@ class UpdateChecker @Inject constructor(
      */
     suspend fun check(force: Boolean = false, nowMs: Long): AvailableUpdate? =
         withContext(Dispatchers.IO) {
+            // Digify: as versões publicadas pelo Tryptify não são atualizações deste app.
+            if (BuildConfig.APPLICATION_ID != "tf.monotrypt.android") return@withContext null
             val lastChecked = preferences.updateLastCheckedAt.first()
             val stale = nowMs - lastChecked >= CHECK_INTERVAL_MS
             if (!force && !stale) return@withContext cachedUpdate()
@@ -71,6 +73,7 @@ class UpdateChecker @Inject constructor(
 
     /** The last known result, without any network access. */
     suspend fun cachedUpdate(): AvailableUpdate? {
+        if (BuildConfig.APPLICATION_ID != "tf.monotrypt.android") return null
         val version = preferences.updateLatestVersion.first() ?: return null
         val url = preferences.updateLatestUrl.first() ?: return null
         if (!AppVersion.isNewer(version, BuildConfig.VERSION_NAME)) return null

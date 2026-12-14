@@ -244,7 +244,8 @@ fun MainPlayerRoute(
     // MainPlayerScreen collapses the player chrome — no separate overlay.
     // Synced-only: lyrics without timestamps never expand, and losing sync
     // (track change, unsynced source) or leaving lyrics mode collapses.
-    val legacyPlayer = tf.monochrome.android.performance.LocalLowPerformance.current.legacyPlayer
+    // Digify usa o caminho sem efeitos (sem vidro, raios ou ambiente) com layout próprio.
+    val legacyPlayer = true
     var lyricsExpanded by rememberSaveable { mutableStateOf(false) }
     // The legacy layout has no expanded-lyrics state — it never collapses its
     // chrome — so expansion is disabled there rather than left to flip an
@@ -1335,43 +1336,30 @@ fun MainPlayerRoute(
             // layout, recovered from history. Same state, same slots; no shader,
             // no frame clock, no gravity sensor. The blurred cover layer and the
             // beat-FX underlay are not passed because neither existed then.
-            tf.monochrome.android.ui.player.legacy.LegacyMainPlayerScreen(
+            DigifyPlayerScreen(
                 state = shownState,
                 positionState = positionState,
                 durationState = durationState,
                 isFullscreen = isFullscreenActive,
+                lyricsMode = lyricsSlotWide,
                 formatTime = playerViewModel::formatTime,
                 onToggleLike = playerViewModel::toggleLikeCurrentTrack,
-                onArtistClick = { artistId ->
-                    navController.openArtist(currentUnified?.sourceType ?: SourceType.API, artistId)
-                },
                 onSeekCommit = playerViewModel::seekToFraction,
                 onPrevious = playerViewModel::skipToPrevious,
-                onRewind10 = playerViewModel::rewind10,
                 onPlayPause = playerViewModel::togglePlayPause,
-                onForward10 = playerViewModel::forward10,
                 onNext = playerViewModel::skipToNext,
-                onTimer = { showSleepSheet = true },
-                onMixer = { navController.navigateTool(Screen.Mixer) },
-                onPlaylist = { showQueueSheet = true },
-                onOutput = { navController.navigateTool(Screen.Settings, Screen.Settings.createRoute()) },
-                onSound = { navController.navigateTool(Screen.Equalizer) },
-                onSpeed = { showSpeedSheet = true },
-                onVisualizer = onVisualizerToggle,
-                onWaveform = { playerViewModel.setSpectrumShowOnNowPlaying(!spectrumShowOnNowPlaying) },
-                onCompressorToggle = playerViewModel::setCompressorEnabled,
-                onInflatorToggle = playerViewModel::setInflatorEnabled,
-                onCrossfeedToggle = playerViewModel::setCrossfeedEnabled,
-                onAutoEqToggle = playerViewModel::setAutoEqEnabled,
                 onLyrics = {
                     playerViewModel.setNowPlayingViewMode(
                         if (viewMode == NowPlayingViewMode.LYRICS) NowPlayingViewMode.COVER_ART
                         else NowPlayingViewMode.LYRICS
                     )
                 },
+                onShuffle = playerViewModel::toggleShuffle,
+                onRepeat = { playerViewModel.cycleRepeatMode() },
+                onQueue = { showQueueSheet = true },
+                onEq = { navController.navigateTool(Screen.ParametricEq) },
                 topBar = topBarSlot,
                 hero = heroSlot,
-                lyricsMode = lyricsSlotWide,
             )
         } else {
             MainPlayerScreen(

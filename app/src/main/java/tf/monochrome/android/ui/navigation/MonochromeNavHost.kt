@@ -85,7 +85,6 @@ import tf.monochrome.android.ui.detail.LocalFacet
 import tf.monochrome.android.ui.detail.LocalFacetDetailScreen
 import tf.monochrome.android.ui.eq.EqualizerScreen
 import tf.monochrome.android.ui.eq.ParametricEqEditScreen
-import tf.monochrome.android.ui.eq.ParametricEqScreen
 import tf.monochrome.android.ui.discover.DiscoverScreen
 import tf.monochrome.android.ui.discover.DiscoverShelfScreen
 import tf.monochrome.android.ui.discover.GenreChartScreen
@@ -996,7 +995,7 @@ fun MonochromeNavHost(initialRoute: String? = null) {
                 }
                 composable(Screen.ParametricEq.route) {
                     tf.monochrome.android.devedit.DevEditScreen("parametric_eq") {
-                        ParametricEqScreen(navController = navController)
+                        tf.monochrome.android.ui.eq.DigifyEqScreen(navController = navController, playerViewModel = playerViewModel)
                     }
                 }
                 composable(Screen.ParametricEqEdit.route) {

@@ -64,7 +64,7 @@ android {
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "tf.monotrypt.android"
+        applicationId = "app.digify.player"
         minSdk = 26
         targetSdk = 36
         versionCode = 198

@@ -3150,7 +3150,7 @@ class PreferencesManager @Inject constructor(
     // turn it off on the user's tablet too.
     val disableAnimations: Flow<Boolean> = dataStore.data.map { it[DISABLE_ANIMATIONS] ?: false }
     val legacyPlayer: Flow<Boolean> = dataStore.data.map { it[LEGACY_PLAYER] ?: false }
-    val disableLiquidGlass: Flow<Boolean> = dataStore.data.map { it[DISABLE_LIQUID_GLASS] ?: false }
+    val disableLiquidGlass: Flow<Boolean> = dataStore.data.map { it[DISABLE_LIQUID_GLASS] ?: true }
 
     /**
      * The master switch. It owns no state of its own that the three below don't
@@ -3164,7 +3164,7 @@ class PreferencesManager @Inject constructor(
         LowPerformanceSettings(
             disableAnimations = prefs[DISABLE_ANIMATIONS] ?: false,
             legacyPlayer = prefs[LEGACY_PLAYER] ?: false,
-            disableLiquidGlass = prefs[DISABLE_LIQUID_GLASS] ?: false,
+            disableLiquidGlass = prefs[DISABLE_LIQUID_GLASS] ?: true,
             renderQuality = RenderQuality.of(prefs[RENDER_QUALITY]),
         )
     }.distinctUntilChanged()
@@ -3205,7 +3205,7 @@ class PreferencesManager @Inject constructor(
             prefs[LOW_PERFORMANCE_MODE] = LowPerformanceSettings(
                 disableAnimations = prefs[DISABLE_ANIMATIONS] ?: false,
                 legacyPlayer = prefs[LEGACY_PLAYER] ?: false,
-                disableLiquidGlass = prefs[DISABLE_LIQUID_GLASS] ?: false,
+                disableLiquidGlass = prefs[DISABLE_LIQUID_GLASS] ?: true,
             ).allEnabled
         }
     }
